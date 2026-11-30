@@ -15,8 +15,13 @@ export default function Desk({ agent, selected, onSelect, sessionError }) {
   const visible = (queue.data ?? []).filter((refund) => (
     filter === 'All' || (filter === 'Closed' ? isClosed(refund) : !isClosed(refund))
   ))
-  const active = selected || visible[0]?.id
+  const firstVisible = visible[0]?.id
+  const active = selected || firstVisible
   const detail = useResource(active ? `/api/refunds/${active}/` : null)
+
+  useEffect(() => {
+    if (!selected && firstVisible) onSelect(firstVisible)
+  }, [firstVisible, onSelect, selected])
 
   function refresh(updated) {
     if (updated) detail.publish(updated)

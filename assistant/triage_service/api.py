@@ -18,7 +18,7 @@ from .schema import Suggestion, validate_answer
 class Intake(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
-    request_id: Annotated[str, Field(pattern=r"^[a-f0-9-]{36}$")]
+    request_id: Annotated[str, Field(pattern=r"^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$")]
     message: Annotated[str, Field(min_length=1, max_length=4000)]
 
 

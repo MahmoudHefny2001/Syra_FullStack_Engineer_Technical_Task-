@@ -49,12 +49,12 @@ def create_app(ledger_path, mode, drop_seconds, token):
         if token and not compare_digest(x_service_token.encode(), token.encode()):
             raise HTTPException(status_code=401, detail="Invalid service token")
 
+        sleep(random.uniform(1, 4))
         key = str(idempotency_key)
         previous = ledger.find(key)
         if previous is not None:
             return receipt_for(request, previous)
 
-        sleep(random.uniform(1, 4))
         roll = random.random() if mode == "random" else 1
         if mode == "unavailable" or roll < 0.20:
             raise HTTPException(status_code=503, detail="Payment service temporarily unavailable")
