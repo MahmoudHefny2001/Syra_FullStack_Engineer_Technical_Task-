@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Refund Desk local artifacts
+node_modules/
+/Syra_FullStack_Engineer_Technical_Task*.pdf
